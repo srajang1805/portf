@@ -182,11 +182,7 @@ button { font: inherit; color: inherit; }
   transition: color 200ms, border-color 200ms;
 }
 .portrait.is-code .portrait__tag { color: var(--sig); border-color: var(--sig); }
-.about__lede { margin-top: 24px; font-size: 1.1875rem; line-height: 1.55; color: var(--ink); max-width: 46ch; }
-.facts { margin-top: 36px; border-top: 1px solid var(--line-2); }
-.facts div { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.facts dt { font: 500 0.8125rem/1.6 var(--f-mono); color: var(--ink-3); }
-.facts dd { color: var(--ink-2); }
+.about__lede { margin-top: 24px; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.5; color: var(--ink); max-width: 34ch; }
 
 /* projects */
 .projects { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
@@ -352,7 +348,6 @@ button { font: inherit; color: inherit; }
   .tab { padding: 8px 10px; font-size: 0.75rem; }
   .field__stage { aspect-ratio: 1 / 1; min-height: 0; }
   .wins li { grid-template-columns: 1fr; gap: 4px; }
-  .facts div { grid-template-columns: 1fr; gap: 2px; }
   .stats li, .stats li + li { padding: 24px 12px 22px 0; }
   .stats li:nth-child(even) { padding-left: 16px; }
   .constellation { height: 560px; }
