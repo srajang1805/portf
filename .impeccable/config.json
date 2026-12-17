@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-16T17:18:39.532Z",
         "reason": "Full-bleed section backgrounds; content sits in .wrap, inset at least 24px from the viewport edge"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "styles.css"
+        ],
+        "createdAt": "2026-12-17T16:14:07.344Z",
+        "reason": "Scan bar shows only during the 380 ms thinking state of the query console"
       }
     ]
   }

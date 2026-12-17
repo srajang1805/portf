@@ -45,7 +45,7 @@
 
         <div class="page1__grid">
           <div class="page1__title">
-            <h1 id="name" class="enter">Srajan Gupta</h1>
+            <h1 id="name" class="decode" aria-label="Srajan Gupta" data-decode>Srajan Gupta</h1>
             <p class="page1__role enter">Backend, infrastructure &amp; machine-learning engineer</p>
             <p class="page1__desc enter">I build Go microservices, data pipelines and ML systems that run fast and cost less. CSE undergrad at IIIT Jabalpur, previously Golang backend &amp; infrastructure intern at Atomity GmbH, now Domain Lead for Fusion ERP.</p>
             <div class="actions enter">
@@ -56,11 +56,19 @@
           </div>
 
           <figure class="fig fig--hero" aria-labelledby="fig1">
-            <figcaption id="fig1"><span class="fig__no">Figure 1.</span> Simplified block diagram: distributed web analytics pipeline</figcaption>
-            <div class="flow flow--hero" data-flow>
+            <div class="fig__top">
+              <figcaption id="fig1"><span class="fig__no">Figure 1.</span> Simplified block diagram: <span data-fig-name>distributed web analytics pipeline</span></figcaption>
+              <div class="switch" role="group" aria-label="Show pipeline">
+                <button type="button" class="switch__b" aria-pressed="true" data-pipe="analytics">Analytics</button>
+                <button type="button" class="switch__b" aria-pressed="false" data-pipe="traffic">Traffic</button>
+                <button type="button" class="switch__b" aria-pressed="false" data-pipe="wildfire">Wildfire</button>
+              </div>
+            </div>
+            <div class="flow flow--hero" data-flow data-morph>
+              <span class="flow__core" aria-hidden="true"></span>
               <div class="node" style="--i:0"><b>10,000+</b><span>web sources</span></div>
               <i class="wire" style="--i:0"></i>
-              <div class="node node--core" style="--i:1"><b>Go</b><span>extraction pipeline</span></div>
+              <div class="node is-core" style="--i:1"><b>Go</b><span>extraction pipeline</span></div>
               <i class="wire" style="--i:1"></i>
               <div class="node" style="--i:2"><b>JSONL</b><span>60%+ smaller files</span></div>
               <i class="wire" style="--i:2"></i>
@@ -96,13 +104,39 @@
       </div>
     </section>
 
+    <!-- QUERY CONSOLE -->
+    <section class="query" aria-labelledby="h-query">
+      <div class="wrap query__grid">
+        <div class="query__side">
+          <h2 class="query__h" id="h-query">Query this datasheet</h2>
+          <p class="query__note">Pick a question. The answer is assembled from the tables on this page, with its sources; no model is called.</p>
+          <ul class="query__asks">
+            <li><button type="button" class="ask" data-q="go" aria-pressed="true">How much Go backend work has he shipped?</button></li>
+            <li><button type="button" class="ask" data-q="ml" aria-pressed="false">What is his strongest ML result?</button></li>
+            <li><button type="button" class="ask" data-q="oss" aria-pressed="false">What has he contributed to open source?</button></li>
+            <li><button type="button" class="ask" data-q="cp" aria-pressed="false">How strong is his competitive programming?</button></li>
+            <li><button type="button" class="ask" data-q="lead" aria-pressed="false">Has he led a team?</button></li>
+          </ul>
+        </div>
+        <div class="console" aria-live="polite">
+          <p class="console__q"><span class="console__tag">Q</span> <span data-q-text>How much Go backend work has he shipped?</span></p>
+          <div class="console__scan" aria-hidden="true"><span>Scanning §3–§6</span></div>
+          <p class="console__a" data-a-text>At Atomity GmbH (Jun – Aug 2026) Srajan built Go microservices for cloud infrastructure that cut system resource use by <strong>30%</strong> across automated workflows, and engineered <strong>10+</strong> high-performance REST APIs. His analytics platform also runs a Go extraction pipeline over <strong>10,000+</strong> sources.</p>
+          <div class="console__src">
+            <span class="console__tag">Sources</span>
+            <span data-src><a class="src" href="#s-atomity">§3.1 Atomity GmbH</a><a class="src" href="#s-analytics">§4.1 Web analytics platform</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 4 SPECIFICATIONS -->
     <section class="sec" id="specs" aria-labelledby="h-specs">
       <div class="wrap">
         <h2 class="h-sec h-sec--big" id="h-specs"><span class="sec-no">3</span> Specifications</h2>
         <p class="sec__lede">Characteristics measured in production work: the internship and the current lead role.</p>
 
-        <div class="spec">
+        <div class="spec" id="s-atomity">
           <div class="spec__head">
             <h3>3.1 Atomity GmbH</h3>
             <p>Golang Backend &amp; Infrastructure Intern · Remote · Jun – Aug 2026</p>
@@ -119,7 +153,7 @@
           </div>
         </div>
 
-        <div class="spec">
+        <div class="spec" id="s-fusion">
           <div class="spec__head">
             <h3>3.2 Fusion ERP, IIIT Jabalpur</h3>
             <p>Domain Lead · Jabalpur · Aug 2026 – present</p>
@@ -145,7 +179,7 @@
         <h2 class="h-sec h-sec--big" id="h-apps"><span class="sec-no">4</span> Typical applications</h2>
         <p class="sec__lede">Three end-to-end systems, each taken from raw records to something people act on.</p>
 
-        <article class="app">
+        <article class="app" id="s-analytics">
           <div class="app__text">
             <h3>4.1 Distributed Web Analytics Platform &amp; RAG Pipeline</h3>
             <p class="app__stack">Go · Next.js · PostgreSQL · Grafana</p>
@@ -158,7 +192,7 @@
           </dl>
         </article>
 
-        <article class="app">
+        <article class="app" id="s-traffic">
           <div class="app__text">
             <h3>4.2 Event Intelligence Platform for Traffic Police</h3>
             <p class="app__stack">Python · FAISS · Docker</p>
@@ -184,7 +218,7 @@
           </figure>
         </article>
 
-        <article class="app">
+        <article class="app" id="s-wildfire">
           <div class="app__text">
             <h3>4.3 Wildfire Risk Prediction System</h3>
             <p class="app__stack">FastAPI · XGBoost · Kotlin · osmdroid</p>
@@ -216,7 +250,7 @@
     <section class="sec" id="ecosystem" aria-labelledby="h-eco">
       <div class="wrap">
         <h2 class="h-sec h-sec--big" id="h-eco"><span class="sec-no">5</span> Ecosystem compatibility</h2>
-        <div class="eco">
+        <div class="eco" id="s-oss">
           <div class="eco__count">
             <p class="eco__n"><span data-count="20">20</span>+</p>
             <p class="eco__l">merged pull requests</p>
@@ -241,7 +275,7 @@
         <h2 class="h-sec h-sec--big" id="h-ratings"><span class="sec-no">6</span> Absolute maximum ratings</h2>
         <p class="sec__lede">Competitive programming and hackathons. 1000+ DSA problems solved across platforms.</p>
         <div class="tbl-scroll">
-          <table class="tbl tbl--ratings">
+          <table class="tbl tbl--ratings" id="s-ratings">
             <thead><tr><th scope="col">Rating</th><th scope="col">Board</th><th scope="col" class="num">Value</th></tr></thead>
             <tbody>
               <tr><th scope="row">LeetCode rating</th><td>LeetCode</td><td class="num hi">1800+</td></tr>
