@@ -109,14 +109,13 @@
     const tabs = [...field.querySelectorAll('.tab')];
     const pauseBtn = field.querySelector('.field__pause');
     const kEl = field.querySelector('[data-field-k]');
-    const vEl = field.querySelector('[data-field-v]');
     const capEl = field.querySelector('[data-field-cap]');
     const ORDER = ['backend', 'ml', 'oss', 'algo'];
     const LABEL = {
-      backend: ['Go service mesh', '−30% cloud resource use', 'a Go service mesh'],
-      ml: ['Neural network', '96.07% recall on 4.7M+ records', 'a neural network'],
-      oss: ['Git branch graph', '20+ PRs merged upstream', 'a git branch graph'],
-      algo: ['Search tree', '1800+ LeetCode, top 5%', 'a binary search tree'],
+      backend: ['Go service mesh', 'a Go service mesh'],
+      ml: ['Neural network', 'a neural network'],
+      oss: ['Git branch graph', 'a git branch graph'],
+      algo: ['Search tree', 'a binary search tree'],
     };
 
     // seeded random so shapes are stable
@@ -254,9 +253,8 @@
       runners.length = 0;
       // labels
       tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.shape === key)));
-      const [k, v, cap] = LABEL[key];
+      const [k, cap] = LABEL[key];
       decode(kEl, k, { step: 24, spin: 4 });
-      decode(vEl, v, { step: 14, spin: 4 });
       capEl.textContent = `Particle field shaped as ${cap}.`;
     };
 
