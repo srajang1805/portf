@@ -548,4 +548,168 @@
       cw0 = CW; layout(group); if (reduce) frame(performance.now());
     });
   }
+
+  /* ======================================================================
+     Portrait: the photo recompiles into Go source on hover
+     ====================================================================== */
+  const portrait = document.querySelector('.portrait');
+  if (portrait) {
+    const img = portrait.querySelector('.portrait__img');
+    const cv = portrait.querySelector('.portrait__code');
+    const pc = cv.getContext('2d');
+    const tag = portrait.querySelector('[data-portrait-tag]');
+    const SRC = `package main
+
+import ("context"; "net/http"; "time")
+
+// Service handles one request in under 30ms.
+type Service struct { cache *Cache; store Store }
+
+func (s *Service) Handle(w http.ResponseWriter, r *http.Request) {
+	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Millisecond)
+	defer cancel()
+	if v, ok := s.cache.Get(r.URL.Path); ok { writeJSON(w, v); return }
+	v, err := s.store.Query(ctx, r.URL.Query())
+	if err != nil { http.Error(w, err.Error(), 503); return }
+	s.cache.Set(r.URL.Path, v); writeJSON(w, v)
+}
+
+func main() {
+	srv := &Service{cache: NewCache(10_000), store: Open("postgres://")}
+	http.HandleFunc("/v1/query", srv.Handle)
+	log.Fatal(http.ListenAndServe(":8080", nil))
+}
+`.replace(/\s+/g, ' ');
+    const RAMP = ' .:-=+*#%@';
+    const NOISE = '01<>{}[]/=+*#&';
+    let cells = [], cols = 0, rows = 0, cw = 0, ch = 0, PW = 0, PH = 0, pdpr = 1, ready = false;
+    let t = 0, target = 0, from = 0, t0 = 0, ox = 0, oy = 0, pid = 0, animating = false, locked = false;
+    const lens = { x: -999, y: -999 };
+    const FONT = '600 10px "IBM Plex Mono", monospace';
+
+    const build = () => {
+      const r = portrait.getBoundingClientRect();
+      PW = r.width; PH = r.height;
+      if (!PW || !img.naturalWidth) return;
+      pdpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = Math.round(PW * pdpr); cv.height = Math.round(PH * pdpr);
+      pc.setTransform(pdpr, 0, 0, pdpr, 0, 0);
+      pc.font = FONT; pc.textBaseline = 'top';
+      cw = Math.ceil(pc.measureText('M').width) + 1; ch = 12;
+      cols = Math.ceil(PW / cw); rows = Math.ceil(PH / ch);
+      // sample the photo at grid resolution (object-fit: cover)
+      const off = document.createElement('canvas'); off.width = cols; off.height = rows;
+      const oc = off.getContext('2d', { willReadFrequently: true });
+      const s = Math.max(cols * cw / img.naturalWidth, rows * ch / img.naturalHeight);
+      const sw = (cols * cw) / s, sh = (rows * ch) / s;
+      oc.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, cols, rows);
+      const d = oc.getImageData(0, 0, cols, rows).data;
+      cells = [];
+      let k = 0;
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        const i = (y * cols + x) * 4, R = d[i], G = d[i + 1], B = d[i + 2];
+        const lum = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
+        const ink = d[i + 3] > 110;                    // the keyed backdrop stays empty
+        let c = ' ';
+        if (ink) {
+          c = SRC[k++ % SRC.length];
+          if (c === ' ') c = RAMP[Math.min(RAMP.length - 1, 1 + Math.floor(lum * (RAMP.length - 1)))];
+        }
+        // brighten the sampled colour so dark cloth still reads as text
+        // skin keeps its own colour; hair and cloth (too dark to read) turn ice blue
+        const lift = Math.min(2.2, 0.8 / Math.max(lum, 0.15));
+        const dark = lum < 0.16;
+        cells.push({ x: x * cw, y: y * ch, c, ink, lum: dark ? 0.25 + lum : lum,
+          col: dark ? 'rgb(96,150,176)' : `rgb(${Math.min(255, R * lift) | 0},${Math.min(255, G * lift) | 0},${Math.min(255, B * lift) | 0})`,
+          j: Math.random() * 0.22, g: NOISE[(Math.random() * NOISE.length) | 0] });
+      }
+      ready = true;
+    };
+
+    const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+    const draw = (now) => {
+      pc.clearRect(0, 0, PW, PH);
+      if (t <= 0.001) return;
+      const maxD = Math.hypot(Math.max(ox, PW - ox), Math.max(oy, PH - oy));
+      const BAND = 0.16;
+      pc.font = FONT;
+      for (let i = 0; i < cells.length; i++) {
+        const c = cells[i];
+        const dist = Math.hypot(c.x - ox, c.y - oy) / maxD;
+        const thr = dist * (1 - BAND - 0.22) + c.j;     // wave from the pointer, with grain
+        const s = reduce ? (t > 0.5 ? 1 : 0) : Math.min(1, Math.max(0, (t * 1 - thr) / BAND));
+        if (s <= 0) continue;
+        pc.globalAlpha = Math.min(1, s * 1.4);
+        pc.fillStyle = '#090b0e';
+        pc.fillRect(c.x, c.y, cw, ch);
+        if (!c.ink && s >= 1) continue;
+        if (s < 1) {                                   // the decoding front
+          pc.fillStyle = '#d4ff3a';
+          pc.globalAlpha = 0.35 + 0.65 * (1 - s);
+          pc.fillText(NOISE[(Math.random() * NOISE.length) | 0], c.x, c.y);
+          continue;
+        }
+        const ld = Math.hypot(c.x - lens.x, c.y - lens.y);
+        if (ld < 54) {                                 // pointer lens: live, highlighted code
+          pc.globalAlpha = 1;
+          pc.fillStyle = ld < 30 ? '#d4ff3a' : '#8fe3ff';
+          pc.fillText(Math.random() < 0.08 ? c.g : c.c, c.x, c.y);
+        } else {
+          pc.globalAlpha = 0.55 + c.lum * 0.45;
+          pc.fillStyle = c.col;
+          pc.fillText(c.c, c.x, c.y);
+        }
+      }
+      pc.globalAlpha = 1;
+    };
+
+    const loop = (now) => {
+      if (animating) {
+        const k = Math.min(1, (now - t0) / (target ? 1100 : 750));
+        t = from + (target - from) * ease(k);
+        if (k >= 1) animating = false;
+      }
+      draw(now);
+      const hovering = target === 1 && lens.x > -999;
+      if (animating || hovering) pid = requestAnimationFrame(loop);
+      else pid = 0;
+    };
+    const kick = () => { if (!pid) pid = requestAnimationFrame(loop); };
+    let cancelTag = () => {};
+    const go = (to, x, y) => {
+      if (!ready) build();
+      if (!ready || to === target) return;
+      if (x != null) { ox = x; oy = y; }
+      from = t; target = to; t0 = performance.now(); animating = true;
+      portrait.classList.toggle('is-code', to === 1);
+      cancelTag(); cancelTag = decode(tag, to ? 'srajan.go' : 'portrait.webp', { step: 26, spin: 4 });
+      if (reduce) { t = to; animating = false; draw(); return; }
+      kick();
+    };
+    const local = (e) => { const r = portrait.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+    portrait.addEventListener('pointerenter', (e) => { if (fine.matches && !locked) go(1, ...local(e)); });
+    portrait.addEventListener('pointermove', (e) => { [lens.x, lens.y] = local(e); if (target === 1) kick(); });
+    portrait.addEventListener('pointerleave', (e) => {
+      lens.x = lens.y = -999;
+      if (fine.matches && !locked) go(0, ...local(e)); else kick();
+    });
+    portrait.addEventListener('click', (e) => {          // touch and keyboard: toggle and hold
+      const on = target !== 1 || !locked;
+      locked = on;
+      const [x, y] = e.detail ? local(e) : [PW / 2, PH / 2];
+      go(on ? 1 : 0, x, y);
+      portrait.setAttribute('aria-pressed', String(on));
+      if (!on && target === 0) portrait.setAttribute('aria-pressed', 'false');
+    });
+    const prep = () => document.fonts.load(FONT).then(build, build);
+    if (img.complete) prep(); else img.addEventListener('load', prep, { once: true });
+    let pw0 = 0;
+    addEventListener('resize', () => {
+      const w = portrait.getBoundingClientRect().width;
+      if (Math.abs(w - pw0) < 2) return;
+      pw0 = w; build(); draw();
+    });
+  }
 })();
