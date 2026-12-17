@@ -24,9 +24,8 @@
         <span>srajan.gupta</span>
       </a>
       <nav class="nav__links" aria-label="Sections">
-        <a href="#work">Work</a>
-        <a href="#domains">Domains</a>
         <a href="#projects">Projects</a>
+        <a href="#domains">Domains</a>
         <a href="#agent">Agent</a>
         <a href="#oss">Open source</a>
         <a href="#stack">Stack</a>
@@ -55,84 +54,6 @@
           <span class="portrait__tag mono" aria-hidden="true" data-portrait-tag>portrait.webp</span>
           <span class="frame__c" aria-hidden="true"></span>
         </button>
-      </div>
-    </section>
-
-    <!-- WORK -->
-    <section class="sec" id="work" aria-labelledby="h-work">
-      <div class="wrap">
-        <div class="sec__head">
-          <p class="sec__idx" aria-hidden="true">/work</p>
-          <h2 id="h-work" data-decode-in>Production work</h2>
-        </div>
-
-        <ol class="jobs">
-          <li class="job frame">
-            <div class="job__meta">
-              <p class="mono">Jun – Aug 2026 · Remote</p>
-              <h3>Atomity GmbH</h3>
-              <p class="job__role">Golang Backend &amp; Infrastructure Intern</p>
-            </div>
-            <div class="job__body">
-              <p class="metric"><span class="metric__n">−<span data-count="30">30</span>%</span><span class="metric__l">system resource use across automated workflows</span></p>
-              <ul class="ticks">
-                <li>Built backend microservices in Go for cloud infrastructure.</li>
-                <li>Engineered 10+ high-performance REST APIs and streamlined backend debugging.</li>
-                <li>Contributed to scalable data-processing pipelines.</li>
-              </ul>
-              <ul class="chips" aria-label="Stack"><li>Go</li><li>REST</li><li>Cloud infra</li><li>Pipelines</li></ul>
-            </div>
-            <span class="frame__c" aria-hidden="true"></span>
-          </li>
-          <li class="job frame">
-            <div class="job__meta">
-              <p class="mono">Aug 2026 – Present · Jabalpur</p>
-              <h3>Fusion ERP, IIIT Jabalpur</h3>
-              <p class="job__role">Domain Lead, mobile application</p>
-            </div>
-            <div class="job__body">
-              <p class="metric"><span class="metric__n"><span data-count="25">25</span></span><span class="metric__l">core modules integrated into the mobile app</span></p>
-              <ul class="ticks">
-                <li>Led development of the institute ERP's mobile application against a short deadline.</li>
-              </ul>
-              <ul class="chips" aria-label="Stack"><li>Mobile</li><li>Integration</li><li>ERP</li></ul>
-            </div>
-            <span class="frame__c" aria-hidden="true"></span>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- DOMAINS -->
-    <section class="sec" id="domains" aria-labelledby="h-domains">
-      <div class="wrap domains">
-        <div class="domains__copy">
-          <p class="sec__idx" aria-hidden="true">/domains</p>
-          <h2 id="h-domains" data-decode-in>What I work on</h2>
-          <p class="domains__lede">Pick a domain, or let it cycle.</p>
-        </div>
-        <figure class="field frame" aria-labelledby="field-cap">
-          <div class="field__bar">
-            <div class="field__tabs" role="group" aria-label="Domain shown in the particle field">
-              <button type="button" class="tab" aria-pressed="true" data-shape="backend">Backend</button>
-              <button type="button" class="tab" aria-pressed="false" data-shape="ml">ML</button>
-              <button type="button" class="tab" aria-pressed="false" data-shape="oss">Open source</button>
-              <button type="button" class="tab" aria-pressed="false" data-shape="algo">Algorithms</button>
-            </div>
-            <button type="button" class="field__pause" aria-pressed="false" aria-label="Pause the morph cycle">
-              <svg viewBox="0 0 16 16" aria-hidden="true" class="i-pause"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>
-              <svg viewBox="0 0 16 16" aria-hidden="true" class="i-play"><path d="M4 2l10 6-10 6z"/></svg>
-            </button>
-          </div>
-          <div class="field__stage">
-            <canvas class="field__canvas" aria-hidden="true"></canvas>
-            <div class="field__readout">
-              <p class="field__k" data-field-k>Go service mesh</p>
-            </div>
-          </div>
-          <figcaption id="field-cap" class="sr" data-field-cap>Particle field shaped as a Go service mesh.</figcaption>
-          <span class="frame__c" aria-hidden="true"></span>
-        </figure>
       </div>
     </section>
 
@@ -190,6 +111,39 @@
       </div>
     </section>
 
+    <!-- DOMAINS -->
+    <section class="sec" id="domains" aria-labelledby="h-domains">
+      <div class="wrap domains">
+        <div class="domains__copy">
+          <p class="sec__idx" aria-hidden="true">/domains</p>
+          <h2 id="h-domains" data-decode-in>What I work on</h2>
+          <p class="domains__lede">Pick a domain, or let it cycle.</p>
+        </div>
+        <figure class="field frame" aria-labelledby="field-cap">
+          <div class="field__bar">
+            <div class="field__tabs" role="group" aria-label="Domain shown in the particle field">
+              <button type="button" class="tab" aria-pressed="true" data-shape="backend">Backend</button>
+              <button type="button" class="tab" aria-pressed="false" data-shape="ml">ML</button>
+              <button type="button" class="tab" aria-pressed="false" data-shape="oss">Open source</button>
+              <button type="button" class="tab" aria-pressed="false" data-shape="algo">Algorithms</button>
+            </div>
+            <button type="button" class="field__pause" aria-pressed="false" aria-label="Pause the morph cycle">
+              <svg viewBox="0 0 16 16" aria-hidden="true" class="i-pause"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>
+              <svg viewBox="0 0 16 16" aria-hidden="true" class="i-play"><path d="M4 2l10 6-10 6z"/></svg>
+            </button>
+          </div>
+          <div class="field__stage">
+            <canvas class="field__canvas" aria-hidden="true"></canvas>
+            <div class="field__readout">
+              <p class="field__k" data-field-k>Go service mesh</p>
+            </div>
+          </div>
+          <figcaption id="field-cap" class="sr" data-field-cap>Particle field shaped as a Go service mesh.</figcaption>
+          <span class="frame__c" aria-hidden="true"></span>
+        </figure>
+      </div>
+    </section>
+
     <!-- AGENT -->
     <section class="sec sec--agent" id="agent" aria-labelledby="h-agent">
       <div class="wrap agent">
@@ -200,7 +154,7 @@
           </div>
           <p class="agent__note">Pick a prompt. Answers are assembled from the facts on this page and cite their source; no model is called.</p>
           <ul class="prompts">
-            <li><button type="button" class="prompt" data-q="go" aria-pressed="true">How much Go backend work has he shipped?</button></li>
+            <li><button type="button" class="prompt" data-q="go" aria-pressed="true">What has he built in Go?</button></li>
             <li><button type="button" class="prompt" data-q="ml" aria-pressed="false">What's his strongest ML result?</button></li>
             <li><button type="button" class="prompt" data-q="oss" aria-pressed="false">What has he merged into open source?</button></li>
             <li><button type="button" class="prompt" data-q="cp" aria-pressed="false">How strong is his problem solving?</button></li>
@@ -210,10 +164,10 @@
 
         <div class="term frame" aria-live="polite">
           <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>agent · srajan</span></div>
-          <p class="term__q"><span class="term__ps" aria-hidden="true">&gt;</span> <span data-q-text>How much Go backend work has he shipped?</span></p>
+          <p class="term__q"><span class="term__ps" aria-hidden="true">&gt;</span> <span data-q-text>What has he built in Go?</span></p>
           <div class="term__think" aria-hidden="true"><span>retrieving context</span><b></b></div>
-          <p class="term__a" data-a-text>At Atomity GmbH (Jun – Aug 2026) Srajan built Go microservices for cloud infrastructure that cut system resource use by <strong>30%</strong> across automated workflows, and engineered <strong>10+</strong> high-performance REST APIs. His analytics platform also runs a Go extraction pipeline over <strong>10,000+</strong> sources.</p>
-          <div class="term__src"><span class="mono">sources</span><span data-src><a class="src" href="#work">Atomity GmbH</a><a class="src" href="#p-analytics">Web analytics platform</a></span></div>
+          <p class="term__a" data-a-text>His web analytics platform runs a Go extraction pipeline over <strong>10,000+</strong> sources, shrinks unstructured files by <strong>60%+</strong> through JSONL, and turns web metadata into a knowledge graph monitored in Grafana.</p>
+          <div class="term__src"><span class="mono">sources</span><span data-src><a class="src" href="#p-analytics">Web analytics platform</a></span></div>
           <span class="frame__c" aria-hidden="true"></span>
         </div>
       </div>

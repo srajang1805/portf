@@ -355,8 +355,8 @@
      Agent terminal: streamed, cited answers built from page facts
      ====================================================================== */
   const ANSWERS = {
-    go: { a: 'At Atomity GmbH (Jun – Aug 2026) Srajan built Go microservices for cloud infrastructure that cut system resource use by **30%** across automated workflows, and engineered **10+** high-performance REST APIs. His analytics platform also runs a Go extraction pipeline over **10,000+** sources.',
-      src: [['#work', 'Atomity GmbH'], ['#p-analytics', 'Web analytics platform']] },
+    go: { a: 'His web analytics platform runs a Go extraction pipeline over **10,000+** sources, shrinks unstructured files by **60%+** through JSONL, and turns web metadata into a knowledge graph monitored in Grafana.',
+      src: [['#p-analytics', 'Web analytics platform']] },
     ml: { a: 'His wildfire model, XGBoost over **4.7M+** NASA FIRMS records, reaches **90.14%** accuracy and **96.07%** recall. For traffic police he built a congestion forecaster on **8,173** incidents and a FAISS RAG system that answers in under **30 ms**.',
       src: [['#p-wildfire', 'Wildfire risk'], ['#p-traffic', 'Event intelligence']] },
     oss: { a: '**20+** merged pull requests. In CNCF Headlamp, the official Kubernetes UI, he executed an authentication refactor, added automated CI tests and built new UI features. At Sugar Labs he refactored core JavaScript logic to correct musical consistency.',
