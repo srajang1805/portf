@@ -1,21 +1,21 @@
 # Surface brief: index.html (portfolio home)
 
-Scope: single-page portfolio for Srajan Gupta. Mode: Experience. Audience: recruiters and hiring engineers for SWE roles. Job: judge fit in under a minute, then email / LinkedIn / GitHub. Proof: resume metrics only. Constraints: no phone number; no resume PDF (it contains the phone number) until the user supplies a redacted one. Open decisions: project / LeetCode / Codeforces / CodeChef URLs.
+Scope: single-page developer portfolio for Srajan Gupta. Mode: Experience. Audience: recruiters and hiring engineers for backend / infra / ML roles. Job: judge engineering depth in under a minute, then email / LinkedIn / GitHub. Proof: resume metrics only, dev content only. Constraints: no phone number; no resume PDF until a redacted one exists. Open decisions: project / LeetCode / Codeforces / CodeChef URLs.
 
-Replacement world: the user chose the datasheet direction over the Pac-Man flyer (redesign; Pac-Man is anti-reference now).
+Replacement world: user pinned "cool futuristic AI with heavy morphs and animations" (replaces the datasheet).
 
 ## Direction contract
 
-THESIS: The portfolio is the component datasheet for one engineer: features, typical applications, electrical characteristics, pin-out and ordering information, every value a real resume figure. It refuses the dev-portfolio defaults of a black terminal with neon, dark glass gradients and a fake code editor.
+THESIS: A live model of one engineer: a particle field that reorganises itself into the shape of each thing he builds (service mesh, neural net, git graph, search tree), with every claim streamed from real numbers. It refuses the stock AI landing page of violet gradients, glass cards and floating orbs.
 
-OWN-WORLD: White paper, near-black ink, one safety-orange signal reserved for key values, live pulses and the email action. Hairline and heavy rules, numbered datasheet sections, spec tables with tabular figures, block diagrams of boxes and wires, a DIP-24 package drawing whose pins are skills. Barlow Condensed headings, Barlow body.
+OWN-WORLD: Near-black graphite ground, cold off-white ink, one chartreuse signal for live state and actions, ice blue for data. Unbounded wide display, Geist text, Geist Mono for data and terminal only. Hairline frames with corner brackets that morph into full frames on hover; decoded text; particles.
 
-STORY: Visitor reads name, role and features on page one, watches the data-flow diagram pulse, scans roles as characteristic tables, projects as typical applications with their own block diagrams, open source, ratings, pin-out skills, and emails from Ordering information.
+STORY: Visitor sees the name decode while particles assemble into his backend mesh, watches the field morph through ML, open source and algorithms, scans experience and projects, questions the agent terminal for cited answers, explores the stack constellation, and emails.
 
-FIRST VIEWPORT: Datasheet header strip; left 7 columns: name set large, role, description, email and profile actions; right 5 columns: "Simplified block diagram" of the analytics pipeline with a live pulse; under both, Features and Applications in two columns.
+FIRST VIEWPORT: Left: name, role, one line, email and profile actions. Right: framed particle canvas with domain tabs and a pause control, the active domain's label decoding beside it.
 
-FORM: seed: none (pinned) "okay go with that" — the user chose the engineering-datasheet direction proposed in chat.
+FORM: seed: none (pinned) "change theme to cool futuristic AI with heavy morphs and animations"
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
-Motion thesis: focal = hero diagram draws in and a pulse travels its wires (3 s loop, paused offscreen); supporting = project diagrams pulse while in view, figure count-up once, row and link hover feedback, skill pin hover lights its row. Reduced motion: static diagram, no count.
+Motion thesis and beats (taste budget, tech): beat 1 hero particle morph (the one effect; auto-cycles 4.5 s with pause, tabs, pointer repel); beat 2 agent terminal streaming in its own section; beat 3 stack constellation FLIP morph on filter. Calm sections between beats. Supporting: heading decode on enter, corner-bracket frame morph on card hover, figure count/scramble once. Reduced motion: static shapes, no cycling, instant text.

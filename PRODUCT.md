@@ -31,7 +31,8 @@ A second-year student who has already shipped production Go microservices (Atomi
 ## Brand Commitments
 
 - 2026-12-17: the user replaced the Pac-Man theme with the engineering-datasheet direction ("okay go with that"). The Pac-Man build remains in git history (commit 1171476).
-- Wants animation with character, but content must stay readable.
+- 2026-12-17 (later): replaced the datasheet with a "cool futuristic AI" theme with heavy morphs and animations. The datasheet build stays in git history (commit c8c4ecd).
+- Content scope: dev-related only. Leadership head-counts (300 students, 100 members, 25 teams), coursework and CPI are left off the site.
 
 ## Evidence on Hand
 

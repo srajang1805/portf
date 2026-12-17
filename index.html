@@ -4,356 +4,302 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Srajan Gupta · Backend, Infrastructure &amp; ML Engineer</title>
-  <meta name="description" content="Srajan Gupta builds Go backends, data pipelines and ML systems. CSE at IIIT Jabalpur, ex-Atomity GmbH backend intern, Fusion ERP domain lead, CNCF Headlamp contributor.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Srajan Gupta builds Go backends, data pipelines and ML systems: Go microservices at Atomity GmbH, RAG under 30 ms, 20+ merged PRs to CNCF Headlamp, 1800+ on LeetCode.">
+  <meta name="theme-color" content="#07080a">
   <meta property="og:title" content="Srajan Gupta · Backend, Infrastructure & ML Engineer">
-  <meta property="og:description" content="The engineer's datasheet: Go microservices, ML pipelines, open source and competitive programming, in real numbers.">
+  <meta property="og:description" content="Go microservices, ML pipelines, open source and competitive programming, in real numbers.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='3' width='18' height='26' rx='2' fill='%23111316'/%3E%3Cpath d='M13 3a3 3 0 0 0 6 0' fill='%23ffffff'/%3E%3Ccircle cx='11' cy='8' r='1.6' fill='%23ff5a00'/%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307080a'/%3E%3Cg fill='%23d4ff3a'%3E%3Ccircle cx='9' cy='10' r='2.4'/%3E%3Ccircle cx='23' cy='10' r='2.4'/%3E%3Ccircle cx='16' cy='22' r='2.4'/%3E%3C/g%3E%3Cpath d='M9 10L16 22L23 10' stroke='%23d4ff3a' stroke-width='1.4' fill='none'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="strip">
-    <div class="wrap strip__in">
-      <a class="strip__brand" href="#top" aria-label="Srajan Gupta, back to top">
-        <span class="chip-mark" aria-hidden="true"></span>
-        Srajan Gupta
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="nav__brand" href="#top" aria-label="Srajan Gupta, back to top">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="10" r="2.6"/><circle cx="23" cy="10" r="2.6"/><circle cx="16" cy="22" r="2.6"/><path d="M9 10L16 22L23 10"/></svg>
+        <span>srajan.gupta</span>
       </a>
-      <nav class="strip__nav" aria-label="Sections">
-        <a href="#specs">Specifications</a>
-        <a href="#applications">Applications</a>
-        <a href="#ecosystem">Open source</a>
-        <a href="#ratings">Ratings</a>
-        <a href="#pinout">Pin-out</a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#agent">Agent</a>
+        <a href="#oss">Open source</a>
+        <a href="#stack">Stack</a>
       </nav>
-      <a class="btn btn--small" href="#ordering">Contact</a>
+      <a class="btn btn--ghost btn--sm" href="#contact">Contact</a>
     </div>
   </header>
 
   <main id="main">
-    <!-- PAGE 1 -->
-    <section class="page1" id="top" aria-labelledby="name">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="name">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="status enter"><b>//</b> CSE undergrad, IIIT Jabalpur · 2024–2028</p>
+          <h1 id="name" data-decode>Srajan Gupta</h1>
+          <p class="hero__role enter">Backend, infrastructure &amp; machine-learning engineer.</p>
+          <p class="hero__lede enter">I ship Go microservices that cut cloud resource use by 30%, retrieval systems that answer in under 30&nbsp;ms, and fixes merged into the official Kubernetes UI.</p>
+          <div class="hero__actions enter">
+            <a class="btn" href="mailto:srajangupta1818@gmail.com"><span>Email Srajan</span></a>
+            <a class="lnk" href="https://github.com/srajang1805" rel="noopener" target="_blank">GitHub</a>
+            <a class="lnk" href="https://www.linkedin.com/in/srajang15/" rel="noopener" target="_blank">LinkedIn</a>
+          </div>
+        </div>
+
+        <figure class="field frame" aria-labelledby="field-cap">
+          <div class="field__bar">
+            <div class="field__tabs" role="group" aria-label="Domain shown in the particle field">
+              <button type="button" class="tab" aria-pressed="true" data-shape="backend">Backend</button>
+              <button type="button" class="tab" aria-pressed="false" data-shape="ml">ML</button>
+              <button type="button" class="tab" aria-pressed="false" data-shape="oss">Open source</button>
+              <button type="button" class="tab" aria-pressed="false" data-shape="algo">Algorithms</button>
+            </div>
+            <button type="button" class="field__pause" aria-pressed="false" aria-label="Pause the morph cycle">
+              <svg viewBox="0 0 16 16" aria-hidden="true" class="i-pause"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>
+              <svg viewBox="0 0 16 16" aria-hidden="true" class="i-play"><path d="M4 2l10 6-10 6z"/></svg>
+            </button>
+          </div>
+          <div class="field__stage">
+            <canvas class="field__canvas" aria-hidden="true"></canvas>
+            <div class="field__readout">
+              <p class="field__k" data-field-k>Go service mesh</p>
+              <p class="field__v" data-field-v>−30% cloud resource use</p>
+            </div>
+          </div>
+          <figcaption id="field-cap" class="sr" data-field-cap>Particle field shaped as a Go service mesh.</figcaption>
+          <span class="frame__c" aria-hidden="true"></span>
+        </figure>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="sec" id="work" aria-labelledby="h-work">
       <div class="wrap">
-        <div class="docline" aria-hidden="true">
-          <span>Engineer datasheet</span>
-          <span>Rev. Dec 2026</span>
+        <div class="sec__head">
+          <p class="sec__idx" aria-hidden="true">/work</p>
+          <h2 id="h-work" data-decode-in>Production work</h2>
         </div>
 
-        <div class="page1__grid">
-          <div class="page1__title">
-            <h1 id="name" class="decode" aria-label="Srajan Gupta" data-decode>Srajan Gupta</h1>
-            <p class="page1__role enter">Backend, infrastructure &amp; machine-learning engineer</p>
-            <p class="page1__desc enter">I build Go microservices, data pipelines and ML systems that run fast and cost less. CSE undergrad at IIIT Jabalpur, previously Golang backend &amp; infrastructure intern at Atomity GmbH, now Domain Lead for Fusion ERP.</p>
-            <div class="actions enter">
-              <a class="btn" href="mailto:srajangupta1818@gmail.com">Email Srajan</a>
-              <a class="lnk" href="https://www.linkedin.com/in/srajang15/" rel="noopener" target="_blank">LinkedIn</a>
-              <a class="lnk" href="https://github.com/srajang1805" rel="noopener" target="_blank">GitHub</a>
+        <ol class="jobs">
+          <li class="job frame">
+            <div class="job__meta">
+              <p class="mono">Jun – Aug 2026 · Remote</p>
+              <h3>Atomity GmbH</h3>
+              <p class="job__role">Golang Backend &amp; Infrastructure Intern</p>
             </div>
-          </div>
+            <div class="job__body">
+              <p class="metric"><span class="metric__n">−<span data-count="30">30</span>%</span><span class="metric__l">system resource use across automated workflows</span></p>
+              <ul class="ticks">
+                <li>Built backend microservices in Go for cloud infrastructure.</li>
+                <li>Engineered 10+ high-performance REST APIs and streamlined backend debugging.</li>
+                <li>Contributed to scalable data-processing pipelines.</li>
+              </ul>
+              <ul class="chips" aria-label="Stack"><li>Go</li><li>REST</li><li>Cloud infra</li><li>Pipelines</li></ul>
+            </div>
+            <span class="frame__c" aria-hidden="true"></span>
+          </li>
+          <li class="job frame">
+            <div class="job__meta">
+              <p class="mono">Aug 2026 – Present · Jabalpur</p>
+              <h3>Fusion ERP, IIIT Jabalpur</h3>
+              <p class="job__role">Domain Lead, mobile application</p>
+            </div>
+            <div class="job__body">
+              <p class="metric"><span class="metric__n"><span data-count="25">25</span></span><span class="metric__l">core modules integrated into the mobile app</span></p>
+              <ul class="ticks">
+                <li>Led development of the institute ERP's mobile application against a short deadline.</li>
+                <li>Integrated 25 core modules into one mobile codebase.</li>
+              </ul>
+              <ul class="chips" aria-label="Stack"><li>Mobile</li><li>Integration</li><li>ERP</li></ul>
+            </div>
+            <span class="frame__c" aria-hidden="true"></span>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-          <figure class="fig fig--hero" aria-labelledby="fig1">
-            <div class="fig__top">
-              <figcaption id="fig1"><span class="fig__no">Figure 1.</span> Simplified block diagram: <span data-fig-name>distributed web analytics pipeline</span></figcaption>
-              <div class="switch" role="group" aria-label="Show pipeline">
-                <button type="button" class="switch__b" aria-pressed="true" data-pipe="analytics">Analytics</button>
-                <button type="button" class="switch__b" aria-pressed="false" data-pipe="traffic">Traffic</button>
-                <button type="button" class="switch__b" aria-pressed="false" data-pipe="wildfire">Wildfire</button>
-              </div>
-            </div>
-            <div class="flow flow--hero" data-flow data-morph>
-              <span class="flow__core" aria-hidden="true"></span>
-              <div class="node" style="--i:0"><b>10,000+</b><span>web sources</span></div>
-              <i class="wire" style="--i:0"></i>
-              <div class="node is-core" style="--i:1"><b>Go</b><span>extraction pipeline</span></div>
-              <i class="wire" style="--i:1"></i>
-              <div class="node" style="--i:2"><b>JSONL</b><span>60%+ smaller files</span></div>
-              <i class="wire" style="--i:2"></i>
-              <div class="node" style="--i:3"><b>Graph</b><span>from web metadata</span></div>
-              <i class="wire" style="--i:3"></i>
-              <div class="node" style="--i:4"><b>Grafana</b><span>real-time evaluation</span></div>
-            </div>
-          </figure>
+    <!-- PROJECTS -->
+    <section class="sec" id="projects" aria-labelledby="h-projects">
+      <div class="wrap">
+        <div class="sec__head">
+          <p class="sec__idx" aria-hidden="true">/projects</p>
+          <h2 id="h-projects" data-decode-in>Systems I've built</h2>
         </div>
 
-        <div class="page1__cols">
-          <div class="col">
-            <h2 class="h-sec"><span class="sec-no">1</span> Features</h2>
-            <ul class="features">
-              <li><span class="val"><span data-count="30">30</span>%</span> lower system resource use from Go microservices for cloud infrastructure</li>
-              <li><span class="val"><span data-count="10">10</span>+</span> high-performance REST APIs shipped</li>
-              <li><span class="val">&lt;<span data-count="30">30</span> ms</span> FAISS-based RAG retrieval for traffic incident reporting</li>
-              <li><span class="val"><span data-count="20">20</span>+</span> merged pull requests, including CNCF Headlamp</li>
-              <li><span class="val"><span data-count="1800">1800</span>+</span> LeetCode rating, Knight badge (top 5%)</li>
-            </ul>
-          </div>
-          <div class="col">
-            <h2 class="h-sec"><span class="sec-no">2</span> Applications</h2>
-            <ul class="apps">
-              <li>Cloud infrastructure backends and REST services</li>
-              <li>Large-scale extraction pipelines and knowledge graphs</li>
-              <li>Forecasting, retrieval (RAG) and geospatial risk models</li>
-              <li>Kubernetes tooling and open-source UI work</li>
-              <li>Leading cross-functional student engineering teams</li>
-            </ul>
-          </div>
+        <div class="projects">
+          <article class="proj frame" id="p-analytics">
+            <p class="mono proj__tag">Data platform · RAG</p>
+            <h3>Distributed Web Analytics Platform &amp; RAG Pipeline</h3>
+            <p class="proj__desc">A Go pipeline extracts from 10,000+ sources and shrinks unstructured files by 60%+ through JSONL transformation. Web metadata becomes a knowledge graph, with Grafana dashboards for real-time performance evaluation.</p>
+            <div class="trace" aria-hidden="true"><i>sources</i><i>go</i><i>jsonl</i><i>graph</i><i>grafana</i></div>
+            <dl class="kv">
+              <div><dt>Sources</dt><dd>10,000+</dd></div>
+              <div><dt>Size cut</dt><dd class="hot">60%+</dd></div>
+            </dl>
+            <ul class="chips"><li>Go</li><li>Next.js</li><li>PostgreSQL</li><li>Grafana</li></ul>
+            <span class="frame__c" aria-hidden="true"></span>
+          </article>
+
+          <article class="proj frame" id="p-traffic">
+            <p class="mono proj__tag">Forecasting · Vector search</p>
+            <h3>Event Intelligence Platform for Traffic Police</h3>
+            <p class="proj__desc">A forecasting model trained on 8,173 incident records predicts congestion and guides resource allocation. A FAISS-based RAG system and simulation engine answer in under 30&nbsp;ms for rapid reporting.</p>
+            <div class="trace" aria-hidden="true"><i>incidents</i><i>forecast</i><i>faiss</i><i>rag</i><i>report</i></div>
+            <dl class="kv">
+              <div><dt>Records</dt><dd>8,173</dd></div>
+              <div><dt>Latency</dt><dd class="hot">&lt;30 ms</dd></div>
+            </dl>
+            <ul class="chips"><li>Python</li><li>FAISS</li><li>Docker</li></ul>
+            <span class="frame__c" aria-hidden="true"></span>
+          </article>
+
+          <article class="proj frame" id="p-wildfire">
+            <p class="mono proj__tag">Geospatial ML · Android</p>
+            <h3>Wildfire Risk Prediction System</h3>
+            <p class="proj__desc">4.7M+ NASA FIRMS records go through feature engineering into an XGBoost model, served end to end by FastAPI with geospatial heatmaps and an Android app (osmdroid) for real-time risk assessment.</p>
+            <div class="trace" aria-hidden="true"><i>firms</i><i>features</i><i>xgboost</i><i>fastapi</i><i>android</i></div>
+            <dl class="kv">
+              <div><dt>Accuracy</dt><dd>90.14%</dd></div>
+              <div><dt>Recall</dt><dd class="hot">96.07%</dd></div>
+            </dl>
+            <ul class="chips"><li>FastAPI</li><li>XGBoost</li><li>Kotlin</li><li>osmdroid</li></ul>
+            <span class="frame__c" aria-hidden="true"></span>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- QUERY CONSOLE -->
-    <section class="query" aria-labelledby="h-query">
-      <div class="wrap query__grid">
-        <div class="query__side">
-          <h2 class="query__h" id="h-query">Query this datasheet</h2>
-          <p class="query__note">Pick a question. The answer is assembled from the tables on this page, with its sources; no model is called.</p>
-          <ul class="query__asks">
-            <li><button type="button" class="ask" data-q="go" aria-pressed="true">How much Go backend work has he shipped?</button></li>
-            <li><button type="button" class="ask" data-q="ml" aria-pressed="false">What is his strongest ML result?</button></li>
-            <li><button type="button" class="ask" data-q="oss" aria-pressed="false">What has he contributed to open source?</button></li>
-            <li><button type="button" class="ask" data-q="cp" aria-pressed="false">How strong is his competitive programming?</button></li>
-            <li><button type="button" class="ask" data-q="lead" aria-pressed="false">Has he led a team?</button></li>
+    <!-- AGENT -->
+    <section class="sec sec--agent" id="agent" aria-labelledby="h-agent">
+      <div class="wrap agent">
+        <div class="agent__side">
+          <div class="sec__head">
+            <p class="sec__idx" aria-hidden="true">/agent</p>
+            <h2 id="h-agent" data-decode-in>Ask about my work</h2>
+          </div>
+          <p class="agent__note">Pick a prompt. Answers are assembled from the facts on this page and cite their source; no model is called.</p>
+          <ul class="prompts">
+            <li><button type="button" class="prompt" data-q="go" aria-pressed="true">How much Go backend work has he shipped?</button></li>
+            <li><button type="button" class="prompt" data-q="ml" aria-pressed="false">What's his strongest ML result?</button></li>
+            <li><button type="button" class="prompt" data-q="oss" aria-pressed="false">What has he merged into open source?</button></li>
+            <li><button type="button" class="prompt" data-q="cp" aria-pressed="false">How strong is his problem solving?</button></li>
+            <li><button type="button" class="prompt" data-q="stack" aria-pressed="false">What's his stack?</button></li>
           </ul>
         </div>
-        <div class="console" aria-live="polite">
-          <p class="console__q"><span class="console__tag">Q</span> <span data-q-text>How much Go backend work has he shipped?</span></p>
-          <div class="console__scan" aria-hidden="true"><span>Scanning §3–§6</span></div>
-          <p class="console__a" data-a-text>At Atomity GmbH (Jun – Aug 2026) Srajan built Go microservices for cloud infrastructure that cut system resource use by <strong>30%</strong> across automated workflows, and engineered <strong>10+</strong> high-performance REST APIs. His analytics platform also runs a Go extraction pipeline over <strong>10,000+</strong> sources.</p>
-          <div class="console__src">
-            <span class="console__tag">Sources</span>
-            <span data-src><a class="src" href="#s-atomity">§3.1 Atomity GmbH</a><a class="src" href="#s-analytics">§4.1 Web analytics platform</a></span>
-          </div>
+
+        <div class="term frame" aria-live="polite">
+          <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>agent · srajan</span></div>
+          <p class="term__q"><span class="term__ps" aria-hidden="true">&gt;</span> <span data-q-text>How much Go backend work has he shipped?</span></p>
+          <div class="term__think" aria-hidden="true"><span>retrieving context</span><b></b></div>
+          <p class="term__a" data-a-text>At Atomity GmbH (Jun – Aug 2026) Srajan built Go microservices for cloud infrastructure that cut system resource use by <strong>30%</strong> across automated workflows, and engineered <strong>10+</strong> high-performance REST APIs. His analytics platform also runs a Go extraction pipeline over <strong>10,000+</strong> sources.</p>
+          <div class="term__src"><span class="mono">sources</span><span data-src><a class="src" href="#work">Atomity GmbH</a><a class="src" href="#p-analytics">Web analytics platform</a></span></div>
+          <span class="frame__c" aria-hidden="true"></span>
         </div>
       </div>
     </section>
 
-    <!-- 4 SPECIFICATIONS -->
-    <section class="sec" id="specs" aria-labelledby="h-specs">
+    <!-- OPEN SOURCE -->
+    <section class="sec" id="oss" aria-labelledby="h-oss">
       <div class="wrap">
-        <h2 class="h-sec h-sec--big" id="h-specs"><span class="sec-no">3</span> Specifications</h2>
-        <p class="sec__lede">Characteristics measured in production work: the internship and the current lead role.</p>
-
-        <div class="spec" id="s-atomity">
-          <div class="spec__head">
-            <h3>3.1 Atomity GmbH</h3>
-            <p>Golang Backend &amp; Infrastructure Intern · Remote · Jun – Aug 2026</p>
-          </div>
-          <div class="tbl-scroll">
-            <table class="tbl">
-              <thead><tr><th scope="col">Parameter</th><th scope="col">Conditions</th><th scope="col" class="num">Value</th><th scope="col">Unit</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">System resource consumption</th><td>Go microservices for cloud infrastructure, across automated workflows</td><td class="num hi">−30</td><td>%</td></tr>
-                <tr><th scope="row">REST APIs engineered</th><td>High-performance, production backend</td><td class="num">10+</td><td>APIs</td></tr>
-                <tr><th scope="row">Pipeline work</th><td>Scalable data-processing pipelines and streamlined backend debugging</td><td class="num">—</td><td></td></tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="sec__head">
+          <p class="sec__idx" aria-hidden="true">/open-source</p>
+          <h2 id="h-oss" data-decode-in>Merged upstream</h2>
         </div>
-
-        <div class="spec" id="s-fusion">
-          <div class="spec__head">
-            <h3>3.2 Fusion ERP, IIIT Jabalpur</h3>
-            <p>Domain Lead · Jabalpur · Aug 2026 – present</p>
+        <div class="oss">
+          <div class="oss__big">
+            <p class="oss__n"><span data-count="20">20</span>+</p>
+            <p class="oss__l">merged pull requests</p>
+            <a class="lnk" href="https://github.com/srajang1805" rel="noopener" target="_blank">@srajang1805</a>
           </div>
-          <div class="tbl-scroll">
-            <table class="tbl">
-              <thead><tr><th scope="col">Parameter</th><th scope="col">Conditions</th><th scope="col" class="num">Value</th><th scope="col">Unit</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Selection</th><td>Chosen as Domain Lead from the CSE cohort</td><td class="num">1 / 300</td><td>students</td></tr>
-                <tr><th scope="row">Domain size</th><td>Members led</td><td class="num">100</td><td>members</td></tr>
-                <tr><th scope="row">Teams supervised</th><td>Cross-functional, direct supervision</td><td class="num">25</td><td>teams</td></tr>
-                <tr><th scope="row">Modules integrated</th><td>Mobile application, short deadline</td><td class="num hi">25</td><td>core modules</td></tr>
-              </tbody>
-            </table>
+          <div class="oss__list">
+            <article class="repo frame">
+              <div class="repo__head"><h3>CNCF Headlamp</h3><span class="mono">official Kubernetes UI</span></div>
+              <ul class="ticks">
+                <li>Executed an authentication refactor.</li>
+                <li>Added comprehensive automated CI tests.</li>
+                <li>Developed new UI features.</li>
+              </ul>
+              <span class="frame__c" aria-hidden="true"></span>
+            </article>
+            <article class="repo frame">
+              <div class="repo__head"><h3>Sugar Labs</h3><span class="mono">learning software</span></div>
+              <ul class="ticks">
+                <li>Refactored core JavaScript logic extensively to correct musical consistency.</li>
+              </ul>
+              <span class="frame__c" aria-hidden="true"></span>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5 TYPICAL APPLICATIONS -->
-    <section class="sec sec--tint" id="applications" aria-labelledby="h-apps">
+    <!-- STACK -->
+    <section class="sec" id="stack" aria-labelledby="h-stack">
       <div class="wrap">
-        <h2 class="h-sec h-sec--big" id="h-apps"><span class="sec-no">4</span> Typical applications</h2>
-        <p class="sec__lede">Three end-to-end systems, each taken from raw records to something people act on.</p>
-
-        <article class="app" id="s-analytics">
-          <div class="app__text">
-            <h3>4.1 Distributed Web Analytics Platform &amp; RAG Pipeline</h3>
-            <p class="app__stack">Go · Next.js · PostgreSQL · Grafana</p>
-            <p>Automated extraction and knowledge-graph platform. A Go pipeline pulls from 10,000+ sources and shrinks unstructured files by 60%+ through JSONL transformation; a knowledge graph is built from web metadata, with Grafana dashboards for real-time performance evaluation. Block diagram: Figure 1.</p>
+        <div class="sec__head sec__head--row">
+          <div>
+            <p class="sec__idx" aria-hidden="true">/stack</p>
+            <h2 id="h-stack" data-decode-in>Stack</h2>
           </div>
-          <dl class="keyspecs">
-            <div><dt>Sources</dt><dd>10,000+</dd></div>
-            <div><dt>File size</dt><dd class="hi">−60%+</dd></div>
-            <div><dt>Monitoring</dt><dd>Grafana</dd></div>
-          </dl>
-        </article>
-
-        <article class="app" id="s-traffic">
-          <div class="app__text">
-            <h3>4.2 Event Intelligence Platform for Traffic Police</h3>
-            <p class="app__stack">Python · FAISS · Docker</p>
-            <p>Predictive analytics and decision support. A forecasting model trained on 8,173 incident records predicts congestion and guides resource allocation; a FAISS-based RAG system and simulation engine answer in under 30 ms for rapid reporting.</p>
+          <div class="filters" role="group" aria-label="Filter the stack">
+            <button type="button" class="tab" aria-pressed="true" data-group="all">All</button>
+            <button type="button" class="tab" aria-pressed="false" data-group="lang">Languages</button>
+            <button type="button" class="tab" aria-pressed="false" data-group="lib">Frameworks</button>
+            <button type="button" class="tab" aria-pressed="false" data-group="tool">Data &amp; tools</button>
           </div>
-          <dl class="keyspecs">
-            <div><dt>Incident records</dt><dd>8,173</dd></div>
-            <div><dt>RAG latency</dt><dd class="hi">&lt;30 ms</dd></div>
-            <div><dt>Deploy</dt><dd>Docker</dd></div>
-          </dl>
-          <figure class="fig fig--app" aria-label="Block diagram: event intelligence platform">
-            <div class="flow" data-flow>
-              <div class="node" style="--i:0"><b>8,173</b><span>incident records</span></div>
-              <i class="wire" style="--i:0"></i>
-              <div class="node" style="--i:1"><b>Forecast</b><span>congestion model</span></div>
-              <i class="wire" style="--i:1"></i>
-              <div class="node node--core" style="--i:2"><b>FAISS</b><span>vector index</span></div>
-              <i class="wire" style="--i:2"></i>
-              <div class="node" style="--i:3"><b>RAG + sim</b><span>&lt;30 ms</span></div>
-              <i class="wire" style="--i:3"></i>
-              <div class="node" style="--i:4"><b>Report</b><span>resource allocation</span></div>
-            </div>
-          </figure>
-        </article>
-
-        <article class="app" id="s-wildfire">
-          <div class="app__text">
-            <h3>4.3 Wildfire Risk Prediction System</h3>
-            <p class="app__stack">FastAPI · XGBoost · Kotlin · osmdroid</p>
-            <p>Predictive risk analytics and geospatial visualisation. 4.7M+ NASA FIRMS records go through feature engineering into an XGBoost model, served end to end with geospatial heatmaps and an Android app for real-time risk assessment.</p>
-          </div>
-          <dl class="keyspecs">
-            <div><dt>Records</dt><dd>4.7M+</dd></div>
-            <div><dt>Accuracy</dt><dd class="hi">90.14%</dd></div>
-            <div><dt>Recall</dt><dd class="hi">96.07%</dd></div>
-          </dl>
-          <figure class="fig fig--app" aria-label="Block diagram: wildfire risk prediction system">
-            <div class="flow" data-flow>
-              <div class="node" style="--i:0"><b>4.7M+</b><span>NASA FIRMS records</span></div>
-              <i class="wire" style="--i:0"></i>
-              <div class="node" style="--i:1"><b>Features</b><span>engineering</span></div>
-              <i class="wire" style="--i:1"></i>
-              <div class="node node--core" style="--i:2"><b>XGBoost</b><span>96.07% recall</span></div>
-              <i class="wire" style="--i:2"></i>
-              <div class="node" style="--i:3"><b>FastAPI</b><span>serving</span></div>
-              <i class="wire" style="--i:3"></i>
-              <div class="node" style="--i:4"><b>Android</b><span>osmdroid heatmaps</span></div>
-            </div>
-          </figure>
-        </article>
+        </div>
+        <div class="constellation frame" data-constellation>
+          <canvas class="constellation__lines" aria-hidden="true"></canvas>
+          <ul class="constellation__nodes" aria-label="Skills"></ul>
+          <span class="frame__c" aria-hidden="true"></span>
+        </div>
       </div>
     </section>
 
-    <!-- 6 ECOSYSTEM -->
-    <section class="sec" id="ecosystem" aria-labelledby="h-eco">
+    <!-- PROBLEM SOLVING -->
+    <section class="sec" id="cp" aria-labelledby="h-cp">
       <div class="wrap">
-        <h2 class="h-sec h-sec--big" id="h-eco"><span class="sec-no">5</span> Ecosystem compatibility</h2>
-        <div class="eco" id="s-oss">
-          <div class="eco__count">
-            <p class="eco__n"><span data-count="20">20</span>+</p>
-            <p class="eco__l">merged pull requests</p>
-            <a class="lnk" href="https://github.com/srajang1805" rel="noopener" target="_blank">@srajang1805 on GitHub</a>
-          </div>
-          <div class="tbl-scroll">
-            <table class="tbl">
-              <thead><tr><th scope="col">Project</th><th scope="col">Contribution</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">CNCF Headlamp<span class="sub">Official Kubernetes UI</span></th><td>Executed an authentication refactor, added comprehensive automated CI tests and developed new UI features.</td></tr>
-                <tr><th scope="row">Sugar Labs<span class="sub">Learning software</span></th><td>Refactored core JavaScript logic extensively to correct musical consistency.</td></tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="sec__head">
+          <p class="sec__idx" aria-hidden="true">/problem-solving</p>
+          <h2 id="h-cp" data-decode-in>Problem solving</h2>
         </div>
+        <ul class="stats">
+          <li><p class="stat__n"><span data-count="1800">1800</span>+</p><p class="stat__l">LeetCode rating</p></li>
+          <li><p class="stat__n">Top <span data-count="5">5</span>%</p><p class="stat__l">LeetCode Knight badge</p></li>
+          <li><p class="stat__n"><span data-count="1000">1000</span>+</p><p class="stat__l">DSA problems solved</p></li>
+          <li><p class="stat__n">Pupil</p><p class="stat__l">Codeforces</p></li>
+        </ul>
+        <ul class="wins">
+          <li><span class="mono">ML hackathon</span><span>Flipkart Gridlock 2.0, national finalist</span></li>
+          <li><span class="mono">Fellowship</span><span>Algo Technical University, top 126 of 25,000+ applicants</span></li>
+          <li><span class="mono">Hackathon</span><span>Can You Hack It?, top participant</span></li>
+        </ul>
       </div>
     </section>
 
-    <!-- 7 RATINGS -->
-    <section class="sec sec--ink" id="ratings" aria-labelledby="h-ratings">
-      <div class="wrap">
-        <h2 class="h-sec h-sec--big" id="h-ratings"><span class="sec-no">6</span> Absolute maximum ratings</h2>
-        <p class="sec__lede">Competitive programming and hackathons. 1000+ DSA problems solved across platforms.</p>
-        <div class="tbl-scroll">
-          <table class="tbl tbl--ratings" id="s-ratings">
-            <thead><tr><th scope="col">Rating</th><th scope="col">Board</th><th scope="col" class="num">Value</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">LeetCode rating</th><td>LeetCode</td><td class="num hi">1800+</td></tr>
-              <tr><th scope="row">Knight badge</th><td>LeetCode, sitewide</td><td class="num">Top 5%</td></tr>
-              <tr><th scope="row">Problems solved</th><td>Across platforms</td><td class="num">1000+</td></tr>
-              <tr><th scope="row">Rank</th><td>Codeforces</td><td class="num">Pupil</td></tr>
-              <tr><th scope="row">Fellowship selection</th><td>Algo Technical University</td><td class="num">Top 126 of 25,000+</td></tr>
-              <tr><th scope="row">ML hackathon</th><td>Flipkart Gridlock 2.0</td><td class="num">National finalist</td></tr>
-              <tr><th scope="row">Hackathon</th><td>Can You Hack It?</td><td class="num">Top participant</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8 PIN-OUT + 9 PACKAGING -->
-    <section class="sec" id="pinout" aria-labelledby="h-pin">
-      <div class="wrap">
-        <h2 class="h-sec h-sec--big" id="h-pin"><span class="sec-no">7</span> Pin configuration and functions</h2>
-        <div class="pinout">
-          <figure class="pkg" aria-labelledby="fig2">
-            <figcaption id="fig2"><span class="fig__no">Figure 2.</span> DIP-24 package, top view</figcaption>
-            <div class="dip" data-dip></div>
-          </figure>
-          <div class="tbl-scroll">
-            <table class="tbl tbl--pins">
-              <caption class="sr">Pin functions</caption>
-              <thead><tr><th scope="col">Pins</th><th scope="col">Group</th><th scope="col">Function</th></tr></thead>
-              <tbody>
-                <tr data-group="lang"><td class="num">1–5</td><th scope="row">Languages</th><td>Go, Python, C++, Java, SQL</td></tr>
-                <tr data-group="lib"><td class="num">6–14</td><th scope="row">Libraries &amp; frameworks</th><td>Pandas, NumPy, Scikit-learn, SciPy, Matplotlib, React, Node.js, Express.js, Next.js</td></tr>
-                <tr data-group="tool"><td class="num">15–24</td><th scope="row">Databases &amp; tools</th><td>PostgreSQL, MongoDB, Redis, Git, Docker, FastAPI, Firebase, Android Studio, Prometheus, Grafana</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="pkginfo">
-          <h3 class="h-sub"><span class="sec-no sec-no--sm">8</span> Packaging information</h3>
-          <div class="tbl-scroll">
-            <table class="tbl">
-              <thead><tr><th scope="col">Institution</th><th scope="col">Program</th><th scope="col">Period</th><th scope="col" class="num">CPI</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">IIIT Jabalpur</th><td>B.Tech, Computer Science &amp; Engineering</td><td>Aug 2024 – May 2028</td><td class="num hi">8.2 / 10</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="courses"><span>Relevant courses:</span> Data Science, Analysis of Algorithms, DBMS, Data Structures, Game Theory, Operating Systems, Computer Networks.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10 ORDERING -->
-    <section class="sec order" id="ordering" aria-labelledby="h-order">
-      <div class="wrap order__grid">
-        <div>
-          <h2 class="h-sec h-sec--big" id="h-order"><span class="sec-no">9</span> Ordering information</h2>
-          <p class="order__line">Building backend, infrastructure or ML systems? I'd like to hear about it.</p>
-          <a class="btn btn--big" href="mailto:srajangupta1818@gmail.com">Email Srajan</a>
-        </div>
-        <div class="tbl-scroll">
-          <table class="tbl">
-            <thead><tr><th scope="col">Channel</th><th scope="col">Address</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Email</th><td><a class="lnk" href="mailto:srajangupta1818@gmail.com">srajangupta1818@gmail.com</a></td></tr>
-              <tr><th scope="row">LinkedIn</th><td><a class="lnk" href="https://www.linkedin.com/in/srajang15/" rel="noopener" target="_blank">linkedin.com/in/srajang15</a></td></tr>
-              <tr><th scope="row">GitHub</th><td><a class="lnk" href="https://github.com/srajang1805" rel="noopener" target="_blank">github.com/srajang1805</a></td></tr>
-            </tbody>
-          </table>
-        </div>
+    <!-- CONTACT -->
+    <section class="sec contact" id="contact" aria-labelledby="h-contact">
+      <div class="wrap contact__in">
+        <p class="sec__idx" aria-hidden="true">/contact</p>
+        <h2 id="h-contact" data-decode-in>Let's build something fast.</h2>
+        <p class="contact__line">Backend, infrastructure or ML: I'd like to hear what you're working on.</p>
+        <a class="btn btn--lg" href="mailto:srajangupta1818@gmail.com"><span>srajangupta1818@gmail.com</span></a>
+        <p class="contact__links">
+          <a class="lnk" href="https://github.com/srajang1805" rel="noopener" target="_blank">GitHub</a>
+          <a class="lnk" href="https://www.linkedin.com/in/srajang15/" rel="noopener" target="_blank">LinkedIn</a>
+        </p>
       </div>
     </section>
   </main>
 
   <footer class="foot">
     <div class="wrap foot__in">
-      <p>Srajan Gupta · Engineer datasheet</p>
-      <p>Rev. Dec 2026 · © 2026</p>
+      <p class="mono">© 2026 Srajan Gupta</p>
+      <p class="mono">Built by hand: HTML, CSS, canvas.</p>
     </div>
   </footer>
 

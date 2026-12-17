@@ -1,6 +1,6 @@
 # Srajan Gupta: Portfolio
 
-Personal portfolio styled as an engineering datasheet. Static HTML, CSS and JS with no build step.
+Personal developer portfolio with a futuristic AI look: a particle field that morphs between engineering shapes, a cited answer terminal and a stack constellation. Static HTML, CSS and canvas JS with no build step.
 
 ## Run locally
 
