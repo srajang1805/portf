@@ -1,6 +1,6 @@
 # Srajan Gupta: Portfolio
 
-Pac-Man–themed personal portfolio. Static HTML, CSS and JS with no build step.
+Personal portfolio styled as an engineering datasheet. Static HTML, CSS and JS with no build step.
 
 ## Run locally
 

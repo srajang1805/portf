@@ -1,161 +1,109 @@
 (() => {
-  const root = document.documentElement;
-  root.classList.add('js');
+  document.documentElement.classList.add('js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Ink registration on headings ---------- */
-  const inks = document.querySelectorAll('.ink');
-  const inkIO = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); inkIO.unobserve(e.target); }
-    });
-  }, { threshold: 0.6 });
-  inks.forEach((el) => inkIO.observe(el));
+  /* ---------- Page 1 entrance ---------- */
+  const page1 = document.querySelector('.page1');
+  requestAnimationFrame(() => requestAnimationFrame(() => page1.classList.add('is-ready')));
 
-  /* ---------- Header progress: pac eats the pellet line ---------- */
-  const track = document.querySelector('.track');
-  let lastY = scrollY, ticking = false;
-  const onScroll = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-    track.style.setProperty('--p', p.toFixed(4));
-    track.classList.toggle('is-back', scrollY < lastY - 1);
-    lastY = scrollY;
-    ticking = false;
+  /* ---------- Count-up, once, on the Features list and PR count ---------- */
+  const countUp = (el) => {
+    const target = Number(el.dataset.count);
+    if (reduce || !target) return;
+    const dur = 900, t0 = performance.now();
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(target * eased);
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    el.textContent = '0';
+    requestAnimationFrame(tick);
   };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  onScroll();
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { countUp(e.target); countIO.unobserve(e.target); }
+    });
+  }, { threshold: 1 });
+  document.querySelectorAll('[data-count]').forEach((el) => countIO.observe(el));
 
-  /* current section in nav */
-  const navLinks = [...document.querySelectorAll('.bar__nav a')];
+  /* ---------- Flow diagrams pulse only while on screen ---------- */
+  if (!reduce) {
+    const flowIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        e.target.classList.add('is-live');
+        e.target.classList.toggle('is-paused', !e.isIntersecting);
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('[data-flow]').forEach((f) => flowIO.observe(f));
+  }
+
+  /* ---------- Current section in nav ---------- */
+  const navLinks = [...document.querySelectorAll('.strip__nav a')];
   const secIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       navLinks.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === '#' + e.target.id));
     });
-  }, { rootMargin: '-45% 0px -50% 0px' });
+  }, { rootMargin: '-40% 0px -55% 0px' });
   document.querySelectorAll('main section[id]').forEach((s) => secIO.observe(s));
 
-  /* ---------- Hero chomp ---------- */
-  const chomp = document.querySelector('[data-chomp]');
-  const row = chomp.querySelector('.chomp__row');
-  const pelletBox = chomp.querySelector('.chomp__pellets');
-  const pac = chomp.querySelector('.pac--hero');
-  let pellets = [];
-  const buildPellets = () => {
-    const w = row.clientWidth - 48;
-    const n = Math.max(6, Math.floor(w / 28));
-    pelletBox.innerHTML = '<i></i>'.repeat(n);
-    pellets = [...pelletBox.children];
-  };
-  const pauseSvg = (svg) => svg.pauseAnimations && svg.pauseAnimations();
-  const playSvg = (svg) => svg.unpauseAnimations && svg.unpauseAnimations();
-
-  let running = false;
-  const run = () => {
-    if (running) return;
-    running = true;
-    pellets.forEach((p) => p.classList.remove('is-eaten'));
-    const end = row.clientWidth - 40;
-    const centres = pellets.map((p) => p.offsetLeft + 4);
-    const dur = Math.max(1100, end * 2.4);
-    const t0 = performance.now();
-    playSvg(pac);
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / dur);
-      const x = end * k;
-      pac.style.setProperty('--x', x + 'px');
-      const mouth = x + 30;
-      pellets.forEach((p, i) => { if (centres[i] < mouth) p.classList.add('is-eaten'); });
-      if (k < 1) requestAnimationFrame(step);
-      else { pauseSvg(pac); running = false; }
+  /* ---------- DIP-24 pin-out ---------- */
+  const skills = [
+    ['Go', 'lang'], ['Python', 'lang'], ['C++', 'lang'], ['Java', 'lang'], ['SQL', 'lang'],
+    ['Pandas', 'lib'], ['NumPy', 'lib'], ['Scikit-learn', 'lib'], ['SciPy', 'lib'], ['Matplotlib', 'lib'],
+    ['React', 'lib'], ['Node.js', 'lib'], ['Express.js', 'lib'], ['Next.js', 'lib'],
+    ['PostgreSQL', 'tool'], ['MongoDB', 'tool'], ['Redis', 'tool'], ['Git', 'tool'], ['Docker', 'tool'],
+    ['FastAPI', 'tool'], ['Firebase', 'tool'], ['Android Studio', 'tool'], ['Prometheus', 'tool'], ['Grafana', 'tool'],
+  ];
+  const dip = document.querySelector('[data-dip]');
+  if (dip) {
+    const frag = document.createDocumentFragment();
+    const body = document.createElement('div');
+    body.className = 'dip__body';
+    body.style.gridRow = '1 / span 12';
+    body.innerHTML = '<span class="dip__label">SG · IIITJ 28</span>';
+    frag.appendChild(body);
+    const makePin = (n, side, row) => {
+      const [name, group] = skills[n - 1];
+      const pin = document.createElement('div');
+      pin.className = `pin pin--${side}`;
+      pin.dataset.group = group;
+      const label = document.createElement('span');
+      label.className = 'pin__name';
+      label.textContent = name;
+      label.style.gridRow = row;
+      const leg = document.createElement('span');
+      leg.className = 'pin__leg';
+      leg.textContent = n;
+      leg.style.gridRow = row;
+      leg.setAttribute('aria-hidden', 'true');
+      pin.append(side === 'l' ? label : leg, side === 'l' ? leg : label);
+      return pin;
     };
-    requestAnimationFrame(step);
-  };
-  buildPellets();
-  if (reduce) {
-    pauseSvg(pac);
-  } else {
-    pac.style.setProperty('--x', '0px');
-    setTimeout(run, 500);
-  }
-  row.addEventListener('click', () => { if (!reduce) run(); });
-  let rw = row.clientWidth;
-  addEventListener('resize', () => {
-    if (row.clientWidth === rw) return;
-    rw = row.clientWidth;
-    buildPellets();
-    if (!running) pac.style.setProperty('--x', reduce ? '0px' : (row.clientWidth - 40) + 'px');
-    if (!running) pellets.forEach((p) => p.classList.add('is-eaten'));
-    if (reduce) pellets.forEach((p) => p.classList.remove('is-eaten'));
-  });
+    for (let r = 1; r <= 12; r++) {
+      frag.appendChild(makePin(r, 'l', r));          // pins 1-12 down the left
+      frag.appendChild(makePin(25 - r, 'r', r));     // pins 24-13 down the right
+    }
+    dip.appendChild(frag);
+    dip.setAttribute('role', 'img');
+    dip.setAttribute('aria-label', 'Skills as a 24-pin package: ' + skills.map(([s], i) => `pin ${i + 1} ${s}`).join(', '));
 
-  /* ---------- Ghost eyes follow the pointer ---------- */
-  const ghosts = [...document.querySelectorAll('svg.ghost')];
-  let mx = innerWidth / 2, my = innerHeight / 2, eyeQueued = false;
-  const aimEyes = () => {
-    eyeQueued = false;
-    ghosts.forEach((g) => {
-      const r = g.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      const dx = mx - (r.left + r.width / 2);
-      const dy = my - (r.top + r.height * 0.43);
-      const d = Math.hypot(dx, dy) || 1;
-      g.style.setProperty('--lx', (dx / d * 1.4).toFixed(2) + 'px');
-      g.style.setProperty('--ly', (dy / d * 1.6).toFixed(2) + 'px');
+    const rows = [...document.querySelectorAll('.tbl--pins tbody tr')];
+    const pins = [...dip.querySelectorAll('.pin')];
+    const light = (group) => {
+      dip.classList.toggle('is-hl', !!group);
+      pins.forEach((p) => p.classList.toggle('is-on', p.dataset.group === group));
+      rows.forEach((r) => r.classList.toggle('is-on', r.dataset.group === group));
+    };
+    rows.forEach((r) => {
+      r.addEventListener('pointerenter', () => light(r.dataset.group));
+      r.addEventListener('pointerleave', () => light(null));
     });
-  };
-  if (matchMedia('(pointer: fine)').matches) {
-    addEventListener('pointermove', (e) => {
-      mx = e.clientX; my = e.clientY;
-      if (!eyeQueued) { eyeQueued = true; requestAnimationFrame(aimEyes); }
-    }, { passive: true });
-  }
-
-  /* ---------- Roster: frightened morph on hover / focus ---------- */
-  document.querySelectorAll('.cast').forEach((cast) => {
-    let flashTimer, flashLoop;
-    const scare = () => {
-      clearTimeout(flashTimer); clearInterval(flashLoop);
-      cast.classList.add('is-scared');
-      if (reduce) return;
-      flashTimer = setTimeout(() => {
-        flashLoop = setInterval(() => cast.classList.toggle('is-flash'), 180);
-      }, 1100);
-    };
-    const calm = () => {
-      clearTimeout(flashTimer); clearInterval(flashLoop);
-      cast.classList.remove('is-scared', 'is-flash');
-    };
-    cast.addEventListener('pointerenter', scare);
-    cast.addEventListener('pointerleave', calm);
-    cast.addEventListener('focus', scare);
-    cast.addEventListener('blur', calm);
-  });
-
-  /* ---------- Pause looping SVG animations offscreen ---------- */
-  const loopSvgs = [...document.querySelectorAll('.cast .ghost, .pac--track')];
-  if (reduce) {
-    loopSvgs.forEach(pauseSvg);
-  } else {
-    const loopIO = new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? playSvg : pauseSvg)(e.target));
+    dip.addEventListener('pointerover', (e) => {
+      const pin = e.target.closest('.pin__name, .pin__leg');
+      if (pin) light(pin.parentElement.dataset.group);
     });
-    loopSvgs.forEach((s) => loopIO.observe(s));
-  }
-  document.addEventListener('visibilitychange', () => {
-    if (reduce) return;
-    loopSvgs.forEach(document.hidden ? pauseSvg : playSvg);
-  });
-
-  /* ---------- Open-source PR pellets ---------- */
-  const prBox = document.querySelector('.oss__pellets');
-  if (prBox) {
-    prBox.innerHTML = '<i></i>'.repeat(20);
-    [...prBox.children].forEach((p, i) => { p.style.transitionDelay = reduce ? '0ms' : (i * 40) + 'ms'; });
-    const prIO = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) { prBox.classList.add('is-in'); prIO.disconnect(); }
-    }, { threshold: 0.5 });
-    prIO.observe(prBox);
+    dip.addEventListener('pointerleave', () => light(null));
   }
 })();

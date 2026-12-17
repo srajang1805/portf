@@ -30,8 +30,8 @@ A second-year student who has already shipped production Go microservices (Atomi
 
 ## Brand Commitments
 
-- Binding theme from the user: Pac-Man themed, with Pac-Man ghosts, "cool morphs and animations".
-- Game layer: subtle theming only (motifs, ghosts, pellets as decoration). No playable mini-game, no scroll-game mechanics.
+- 2026-12-17: the user replaced the Pac-Man theme with the engineering-datasheet direction ("okay go with that"). The Pac-Man build remains in git history (commit 1171476).
+- Wants animation with character, but content must stay readable.
 
 ## Evidence on Hand
 
