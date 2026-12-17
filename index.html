@@ -26,7 +26,6 @@
       <nav class="nav__links" aria-label="Sections">
         <a href="#projects">Projects</a>
         <a href="#domains">Domains</a>
-        <a href="#agent">Agent</a>
         <a href="#oss">Open source</a>
         <a href="#stack">Stack</a>
       </nav>
@@ -144,35 +143,6 @@
       </div>
     </section>
 
-    <!-- AGENT -->
-    <section class="sec sec--agent" id="agent" aria-labelledby="h-agent">
-      <div class="wrap agent">
-        <div class="agent__side">
-          <div class="sec__head">
-            <p class="sec__idx" aria-hidden="true">/agent</p>
-            <h2 id="h-agent" data-decode-in>Ask about my work</h2>
-          </div>
-          <p class="agent__note">Pick a prompt. Answers are assembled from the facts on this page and cite their source; no model is called.</p>
-          <ul class="prompts">
-            <li><button type="button" class="prompt" data-q="go" aria-pressed="true">What has he built in Go?</button></li>
-            <li><button type="button" class="prompt" data-q="ml" aria-pressed="false">What's his strongest ML result?</button></li>
-            <li><button type="button" class="prompt" data-q="oss" aria-pressed="false">What has he merged into open source?</button></li>
-            <li><button type="button" class="prompt" data-q="cp" aria-pressed="false">How strong is his problem solving?</button></li>
-            <li><button type="button" class="prompt" data-q="stack" aria-pressed="false">What's his stack?</button></li>
-          </ul>
-        </div>
-
-        <div class="term frame" aria-live="polite">
-          <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>agent · srajan</span></div>
-          <p class="term__q"><span class="term__ps" aria-hidden="true">&gt;</span> <span data-q-text>What has he built in Go?</span></p>
-          <div class="term__think" aria-hidden="true"><span>retrieving context</span><b></b></div>
-          <p class="term__a" data-a-text>His web analytics platform runs a Go extraction pipeline over <strong>10,000+</strong> sources, shrinks unstructured files by <strong>60%+</strong> through JSONL, and turns web metadata into a knowledge graph monitored in Grafana.</p>
-          <div class="term__src"><span class="mono">sources</span><span data-src><a class="src" href="#p-analytics">Web analytics platform</a></span></div>
-          <span class="frame__c" aria-hidden="true"></span>
-        </div>
-      </div>
-    </section>
-
     <!-- OPEN SOURCE -->
     <section class="sec" id="oss" aria-labelledby="h-oss">
       <div class="wrap">
@@ -193,13 +163,6 @@
                 <li>Executed an authentication refactor.</li>
                 <li>Added comprehensive automated CI tests.</li>
                 <li>Developed new UI features.</li>
-              </ul>
-              <span class="frame__c" aria-hidden="true"></span>
-            </article>
-            <article class="repo frame">
-              <div class="repo__head"><h3>Sugar Labs</h3><span class="mono">learning software</span></div>
-              <ul class="ticks">
-                <li>Refactored core JavaScript logic extensively to correct musical consistency.</li>
               </ul>
               <span class="frame__c" aria-hidden="true"></span>
             </article>
@@ -228,27 +191,6 @@
           <ul class="constellation__nodes" aria-label="Skills"></ul>
           <span class="frame__c" aria-hidden="true"></span>
         </div>
-      </div>
-    </section>
-
-    <!-- PROBLEM SOLVING -->
-    <section class="sec" id="cp" aria-labelledby="h-cp">
-      <div class="wrap">
-        <div class="sec__head">
-          <p class="sec__idx" aria-hidden="true">/problem-solving</p>
-          <h2 id="h-cp" data-decode-in>Problem solving</h2>
-        </div>
-        <ul class="stats">
-          <li><p class="stat__n"><span data-count="1800">1800</span>+</p><p class="stat__l">LeetCode rating</p></li>
-          <li><p class="stat__n">Top <span data-count="5">5</span>%</p><p class="stat__l">LeetCode Knight badge</p></li>
-          <li><p class="stat__n"><span data-count="1000">1000</span>+</p><p class="stat__l">DSA problems solved</p></li>
-          <li><p class="stat__n">Pupil</p><p class="stat__l">Codeforces</p></li>
-        </ul>
-        <ul class="wins">
-          <li><span class="mono">ML hackathon</span><span>Flipkart Gridlock 2.0, national finalist</span></li>
-          <li><span class="mono">Fellowship</span><span>Algo Technical University, top 126 of 25,000+ applicants</span></li>
-          <li><span class="mono">Hackathon</span><span>Can You Hack It?, top participant</span></li>
-        </ul>
       </div>
     </section>
 
