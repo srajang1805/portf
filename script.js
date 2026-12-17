@@ -597,7 +597,7 @@ func main() {
 
     const loop = (now) => {
       if (animating) {
-        const k = Math.min(1, (now - t0) / (target ? 1100 : 750));
+        const k = Math.min(1, (now - t0) / dur);
         t = from + (target - from) * ease(k);
         if (k >= 1) animating = false;
       }
@@ -608,11 +608,13 @@ func main() {
     };
     const kick = () => { if (!pid) pid = requestAnimationFrame(loop); };
     let cancelTag = () => {};
-    const go = (to, x, y) => {
+    let dur = 1100;
+    const go = (to, x, y, ms) => {
       if (!ready) build();
       if (!ready || to === target) return;
       if (x != null) { ox = x; oy = y; }
       from = t; target = to; t0 = performance.now(); animating = true;
+      dur = ms || (to ? 1100 : 750);
       portrait.classList.toggle('is-code', to === 1);
       cancelTag(); cancelTag = decode(tag, to ? 'srajan.go' : 'portrait.webp', { step: 26, spin: 4 });
       if (reduce) { t = to; animating = false; draw(); return; }
@@ -635,8 +637,27 @@ func main() {
       portrait.setAttribute('aria-pressed', String(on));
       if (!on && target === 0) portrait.setAttribute('aria-pressed', 'false');
     });
-    const prep = () => document.fonts.load(FONT).then(build, build);
+    // Entry: the portrait opens as source code, holds a beat, then compiles into the photo
+    const inHero = !!portrait.closest('.hero');
+    const playIntro = inHero && !reduce && scrollY < innerHeight * 0.5;
+    if (playIntro) portrait.classList.add('is-pre');
+    const reveal = () => portrait.classList.remove('is-pre');
+    const intro = () => {
+      if (!playIntro || !ready) return reveal();
+      t = 1; target = 1; ox = PW / 2; oy = PH * 0.34;
+      portrait.classList.add('is-code');
+      tag.textContent = 'srajan.go';
+      draw(performance.now());
+      reveal();
+      setTimeout(() => {
+        if (locked || lens.x > -999) return;           // the visitor already took over
+        go(0, PW / 2, PH * 0.34, 1700);
+      }, 1100);
+    };
+    const prep = () => document.fonts.load(FONT).then(build, build).then(intro);
     if (img.complete) prep(); else img.addEventListener('load', prep, { once: true });
+    img.addEventListener('error', reveal, { once: true });
+    setTimeout(reveal, 2500);                          // never leave the photo hidden
     let pw0 = 0;
     addEventListener('resize', () => {
       const w = portrait.getBoundingClientRect().width;
