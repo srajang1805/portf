@@ -93,9 +93,6 @@
   }), { rootMargin: '0px 0px -10% 0px' });
   document.querySelectorAll('.proj__shot').forEach((el) => shotIO.observe(el));
 
-  // Achievements: the rank bars narrow once the cards are in view
-  const ach = document.querySelector('.ach');
-  if (ach) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { ach.classList.add('is-in'); o.disconnect(); } }, { threshold: 0.35 }).observe(ach);
 
   /* ======================================================================
      Nav: current section

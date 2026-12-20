@@ -262,17 +262,6 @@ button { font: inherit; color: inherit; }
 .ach__of { margin-top: 10px; }
 .ach h3 { margin-top: 26px; font: 700 1.25rem/1.15 var(--f-disp); letter-spacing: -0.02em; }
 .ach__d { margin-top: 8px; color: var(--ink-2); }
-/* the bar starts as the whole pool and narrows to the share that made it */
-.ach__bar { position: relative; height: 6px; margin-top: 22px; border-radius: 3px; background: var(--line); overflow: hidden; }
-.ach__bar i { position: absolute; inset: 0 auto 0 0; width: max(var(--share), 4px); border-radius: 3px; background: var(--sig); transition: width 1600ms cubic-bezier(0.65, 0, 0.2, 1) 300ms; }
-.js .ach:not(.is-in) .ach__bar:not(.ach__bar--steps) i { width: 100%; }
-/* rounds narrowing to the final */
-.ach__bar--steps { display: grid; gap: 3px; height: auto; background: none; overflow: visible; }
-.ach__bar--steps i { position: static; height: 3px; background: var(--line); box-shadow: none; transform-origin: left; transition: transform 700ms var(--ease); }
-.ach__bar--steps i:nth-child(1) { width: 100%; } .ach__bar--steps i:nth-child(2) { width: 50%; } .ach__bar--steps i:nth-child(3) { width: 25%; }
-.ach__bar--steps i:nth-child(4) { width: 12%; height: 5px; background: var(--sig); }
-.ach__bar--steps i:nth-child(2) { transition-delay: 150ms; } .ach__bar--steps i:nth-child(3) { transition-delay: 300ms; } .ach__bar--steps i:nth-child(4) { transition-delay: 450ms; }
-.js .ach:not(.is-in) .ach__bar--steps i { transform: scaleX(0); }
 
 @media (max-width: 1040px) {
   .nav__links { display: none; }
@@ -305,12 +294,9 @@ button { font: inherit; color: inherit; }
   html { scroll-behavior: auto; }
   .js .enter, .js .hero .portrait { opacity: 1; transform: none; transition: none; }
   .frame::before { transition: none; }
-  .ach__bar i { transition: none; }
   .js .proj__shot:not(.is-in) img { clip-path: none; }
   .proj__shot::after { display: none; }
   .proj__shot img { transition: none; }
-  .js .ach:not(.is-in) .ach__bar:not(.ach__bar--steps) i { width: max(var(--share), 4px); }
-  .js .ach:not(.is-in) .ach__bar--steps i { transform: none; }
   .frame:hover .frame__c, .proj:hover .trace i { animation: none; }
   .btn::before { transition: none; }
 }
