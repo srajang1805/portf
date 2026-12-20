@@ -25,6 +25,7 @@
       </a>
       <nav class="nav__links" aria-label="Sections">
         <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
         <a href="#domains">Domains</a>
         <a href="#oss">Open source</a>
         <a href="#stack">Stack</a>
@@ -67,6 +68,10 @@
 
         <div class="projects">
           <article class="proj frame" id="p-wildfire">
+            <a class="proj__shot" href="https://wildfires-web.vercel.app/" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">
+              <span class="proj__bar mono">wildfires-web.vercel.app</span>
+              <img src="assets/img/previews/wildfire.webp" width="960" height="600" alt="" loading="lazy" decoding="async">
+            </a>
             <p class="mono proj__tag">Geospatial ML · Android</p>
             <h3>Wildfire Risk Prediction System</h3>
             <p class="proj__desc">4.7M+ NASA FIRMS records go through feature engineering into an XGBoost model, served end to end by FastAPI with geospatial heatmaps and an Android app (osmdroid) for real-time risk assessment.</p>
@@ -80,7 +85,29 @@
             <span class="frame__c" aria-hidden="true"></span>
           </article>
 
+          <article class="proj frame" id="p-sardi">
+            <a class="proj__shot" href="https://sardi-sahayak.amplify.app/" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">
+              <span class="proj__bar mono">sardi-sahayak.amplify.app</span>
+              <img src="assets/img/previews/sardi-sahayak.webp" width="960" height="600" alt="" loading="lazy" decoding="async">
+            </a>
+            <p class="mono proj__tag">Voice AI · AWS</p>
+            <h3>Sardi Sahayak, a Hindi voice line for Delhi's cold nights</h3>
+            <p class="proj__desc">A passerby who sees someone sleeping out in the cold says where, in Hindi or English, and the nearest volunteer with a blanket is alerted. Unclaimed rescues escalate to the next volunteer, then the coordinator. Built for WeMakeDevs Winter Hacks with AWS.</p>
+            <div class="trace" aria-hidden="true"><i>voice</i><i>place</i><i>dispatch</i><i>escalate</i><i>shelter</i></div>
+            <dl class="kv">
+              <div><dt>Languages</dt><dd>Hindi, English</dd></div>
+              <div><dt>Escalation</dt><dd class="hot">15 min</dd></div>
+            </dl>
+            <ul class="chips"><li>React</li><li>TypeScript</li><li>Hono</li><li>PostgreSQL</li><li>Amazon Polly</li><li>Amazon Location</li></ul>
+            <a class="lnk proj__live" href="https://sardi-sahayak.amplify.app/" aria-label="Live product: Sardi Sahayak" rel="noopener" target="_blank">Live product</a>
+            <span class="frame__c" aria-hidden="true"></span>
+          </article>
+
           <article class="proj frame" id="p-analytics">
+            <a class="proj__shot" href="https://distributed-go-crawler.vercel.app/" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">
+              <span class="proj__bar mono">distributed-go-crawler.vercel.app</span>
+              <img src="assets/img/previews/crawler.webp" width="960" height="600" alt="" loading="lazy" decoding="async">
+            </a>
             <p class="mono proj__tag">Data platform · RAG</p>
             <h3>Distributed Web Analytics Platform &amp; RAG Pipeline</h3>
             <p class="proj__desc">A Go pipeline extracts web data and compacts unstructured files through JSONL transformation. Web metadata becomes a knowledge graph, with Grafana dashboards for real-time performance evaluation.</p>
@@ -95,6 +122,10 @@
           </article>
 
           <article class="proj frame" id="p-traffic">
+            <a class="proj__shot" href="https://team-blaze-gridlock2-0.vercel.app/" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">
+              <span class="proj__bar mono">team-blaze-gridlock2-0.vercel.app</span>
+              <img src="assets/img/previews/gridlock.webp" width="960" height="600" alt="" loading="lazy" decoding="async">
+            </a>
             <p class="mono proj__tag">Forecasting · Vector search</p>
             <h3>Event Intelligence Platform for Traffic Police</h3>
             <p class="proj__desc">A forecasting model trained on incident records predicts congestion and guides resource allocation. A FAISS-based RAG system and simulation engine power rapid reporting.</p>
@@ -108,6 +139,42 @@
             <span class="frame__c" aria-hidden="true"></span>
           </article>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="sec" id="achievements" aria-labelledby="h-ach">
+      <div class="wrap">
+        <div class="sec__head">
+          <p class="sec__idx" aria-hidden="true">/achievements</p>
+          <h2 id="h-ach" data-decode-in>Achievements</h2>
+        </div>
+        <div class="ach">
+          <article class="ach__card frame">
+            <p class="ach__n">Top <span data-count="126">126</span></p>
+            <p class="ach__of mono">of 25,000+ applicants</p>
+            <div class="ach__bar" style="--share: 0.5%" aria-hidden="true"><i></i></div>
+            <h3>Algo Technical University</h3>
+            <p class="ach__d">Selected nationwide for the fellowship program.</p>
+            <span class="frame__c" aria-hidden="true"></span>
+          </article>
+          <article class="ach__card frame">
+            <p class="ach__n">Finalist</p>
+            <p class="ach__of mono">national round</p>
+            <div class="ach__bar ach__bar--steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <h3>Flipkart Gridlock 2.0</h3>
+            <p class="ach__d">National finalist in the ML hackathon.</p>
+            <span class="frame__c" aria-hidden="true"></span>
+          </article>
+          <article class="ach__card frame">
+            <p class="ach__n">Top <span data-count="5">5</span>%</p>
+            <p class="ach__of mono">sitewide on LeetCode</p>
+            <div class="ach__bar" style="--share: 5%" aria-hidden="true"><i></i></div>
+            <h3>LeetCode Knight badge</h3>
+            <p class="ach__d">Ranked in the top 5% of LeetCode users.</p>
+            <span class="frame__c" aria-hidden="true"></span>
+          </article>
         </div>
       </div>
     </section>

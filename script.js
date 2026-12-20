@@ -84,6 +84,19 @@
   }, { threshold: 1 });
   document.querySelectorAll('[data-count]').forEach((el) => countIO.observe(el));
 
+  // Project previews wipe in under a scan line as they arrive
+  const shotIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    shotIO.unobserve(e.target);
+    e.target.style.setProperty('--h', (e.target.offsetHeight - 35) + 'px');
+    e.target.classList.add('is-in');
+  }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.proj__shot').forEach((el) => shotIO.observe(el));
+
+  // Achievements: the rank bars narrow once the cards are in view
+  const ach = document.querySelector('.ach');
+  if (ach) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { ach.classList.add('is-in'); o.disconnect(); } }, { threshold: 0.35 }).observe(ach);
+
   /* ======================================================================
      Nav: current section
      ====================================================================== */
